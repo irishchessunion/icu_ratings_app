@@ -95,7 +95,7 @@ end
 # Where are the test files?
 def test_file_path(name)
   path = Rails.root + "spec/files/#{name}"
-  raise "non-existant sample file (#{name})" unless File.exists?(path)
+  raise "non-existant sample file (#{name})" unless File.exist?(path)
   path
 end
 

@@ -21,16 +21,18 @@ gem "rack-mini-profiler"
 gem "haml-rails"
 gem "sassc-rails"
 gem "coffee-rails"
-gem "therubyracer", platforms: :ruby
 gem "terser", "~> 1.2.6"
+gem "mini_racer"
 gem "jbuilder"
 gem "mime-types"
 gem "public_suffix"
 gem "parallel"
 
 gem "nio4r"
-gem "axlsx"
-# Legacy gem for axlsx which requires rubyzip <= 0.9.9
+# caxlsx 4.2.0: the newest release that accepts rubyzip 1.x (4.3.0+ requires rubyzip >= 2.4, which icu_tournament's rubyzip ~> 1.1 rules out).
+# axlsx 1.3.6 uses Regexp.new(pattern, 'n'), which Ruby 3.2 rejects.
+gem "caxlsx", "~> 4.2.0"
+# Legacy gem for axlsx which requires rubyzip <= 0.9.9. No longer needed by caxlsx; candidate for removal in Stage 8.
 gem "zip-zip"
 
 group :development do

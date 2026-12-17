@@ -24,7 +24,7 @@ module ICU
         raise Error.new("no flag (#{@flag}) found")
       end
       File.unlink(@flag)
-      raise Error.new("unable to delete flag") if File.exists?(@flag)
+      raise Error.new("unable to delete flag") if File.exist?(@flag)
       raise Error.new("no ID in flag (#{@id})") unless @id.match(/^[1-9]\d*$/)
       @id = @id.to_i
     end

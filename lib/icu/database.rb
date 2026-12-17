@@ -638,7 +638,7 @@ module ICU
 
         def center(str: nil, left: nil, width: WIDTH)
           str = "-" * width unless str
-          str = "%5d" % str if str.is_a?(Fixnum)
+          str = "%5d" % str if str.is_a?(Integer)
           left ||= (width - str.length) / 2
           rite = width - str.length - left
           " " * left + str + " " * rite

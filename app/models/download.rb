@@ -122,6 +122,8 @@ class Download < ApplicationRecord
     rows.sort_by! {|e| e[2]}
 
     axlsx_package = Axlsx::Package.new
+    # caxlsx escapes values starting with "=" by default; axlsx wrote them as formulas. Keep the original behaviour.
+    axlsx_package.workbook.escape_formulas = false
     axlsx_package.workbook.add_worksheet(:name => "#{list.capitalize} Rating List") do |sheet|
       sheet.add_row %w(ID_no Fide_no Name Title Fed Rtg_Nat Rtg_Int Games Birthday Sub Sex ClubName)
       for row in rows

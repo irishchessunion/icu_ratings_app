@@ -4,7 +4,7 @@ describe ICU::RatingRun do
   context "basic errors" do
     before(:each) do
       @flag = RatingRun.flag
-      File.unlink(@flag) if File.exists?(@flag)
+      File.unlink(@flag) if File.exist?(@flag)
     end
 
     it "can't run without a flag" do
@@ -50,12 +50,12 @@ describe ICU::RatingRun do
 
     it "success" do
       expect(@rating_run.status).to eq("waiting")
-      expect(File.exists?(@flag)).to be true
+      expect(File.exist?(@flag)).to be true
 
       ICU::RatingRun.new.rate_all
 
       expect(Failure.count).to eq(0)
-      expect(File.exists?(@flag)).to be false
+      expect(File.exist?(@flag)).to be false
 
       @rating_run.reload
       expect(@rating_run.status).to eq("finished")
@@ -79,7 +79,7 @@ describe ICU::RatingRun do
       ICU::RatingRun.new.rate_all
 
       expect(Failure.count).to eq(0)
-      expect(File.exists?(@flag)).to be false
+      expect(File.exist?(@flag)).to be false
 
       @rating_run.reload
       expect(@rating_run.status).to eq("error")
@@ -100,7 +100,7 @@ describe ICU::RatingRun do
       ICU::RatingRun.new.rate_all
 
       expect(Failure.count).to eq(0)
-      expect(File.exists?(@flag)).to be false
+      expect(File.exist?(@flag)).to be false
 
       @rating_run.reload
       expect(@rating_run.status).to eq("error")
@@ -127,7 +127,7 @@ describe ICU::RatingRun do
       ICU::RatingRun.new.rate_all
 
       expect(Failure.count).to eq(0)
-      expect(File.exists?(@flag)).to be false
+      expect(File.exist?(@flag)).to be false
 
       @rating_run.reload
       expect(@rating_run.status).to eq("error")
@@ -150,7 +150,7 @@ describe ICU::RatingRun do
       ICU::RatingRun.new.rate_all
 
       expect(Failure.count).to eq(0)
-      expect(File.exists?(@flag)).to be false
+      expect(File.exist?(@flag)).to be false
 
       @rating_run.reload
       expect(@rating_run.status).to eq("error")

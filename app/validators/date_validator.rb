@@ -5,7 +5,8 @@ class DateValidator < ActiveModel::EachValidator
     end
     date = ICU::Date.new(value, constraints)
     unless date.valid?
-      record.errors.add(attribute, options[:message] || I18n.t(*date.reasons))
+      key, restriction = date.reasons
+      record.errors.add(attribute, options[:message] || I18n.t(key, **(restriction || {})))
     end
   end
 end

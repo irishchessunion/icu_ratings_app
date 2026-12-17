@@ -671,7 +671,7 @@ describe "Tournament" do
         t
       end
       @lnk = "Rate All"
-      File.unlink(RatingRun.flag) if File.exists?(RatingRun.flag)
+      File.unlink(RatingRun.flag) if File.exist?(RatingRun.flag)
     end
 
     it "should be available for the next for rating (unless it's the last)" do
