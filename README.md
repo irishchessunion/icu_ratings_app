@@ -45,15 +45,15 @@ docker compose down
 
 ### Running Tests
 
-Run the full test suite:
+Run the full test suite (`--build` is needed because the `test` service has no source mount, so it would otherwise test stale code):
 ```bash
-docker compose run --rm test
+docker compose run --rm --build test
 ```
 
 Run specific tests:
 ```bash
-docker compose run --rm test bundle exec rspec spec/models/
-docker compose run --rm test bundle exec rspec spec/features/some_feature_spec.rb
+docker compose run --rm --build test bundle exec rspec spec/models/
+docker compose run --rm --build test bundle exec rspec spec/features/some_feature_spec.rb
 ```
 
 ### Useful Commands
@@ -97,7 +97,7 @@ docker compose run --rm dev bundle exec rails db:migrate
 
 ## Devcontainer
 
-The `.devcontainer/` configuration opens the project inside the `dev` container, with the `db` service running alongside it. The Rails server starts automatically on port 3000, and `rails db:prepare` runs when the container is first created.
+The `.devcontainer/` configuration opens the project inside the `dev` container, with the `db` service running alongside it. The Rails server starts automatically on port 3000. When the container is first created, `postCreateCommand` runs `rails db:create db:schema:load` and installs the Perl modules used by `bin/export.pl`.
 
 Inside the devcontainer you are already in the `dev` container, so `docker` commands are not available. Run the equivalent commands in the container's terminal instead:
 

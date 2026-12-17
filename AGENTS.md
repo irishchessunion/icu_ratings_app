@@ -4,7 +4,7 @@ This file provides guidance to Claude, Codex, OpenCode and other AI agents when 
 
 ## Project
 
-Source for the Irish Chess Union's ratings web site (ratings.icu.ie) — a Rails **6.1.3.2** app. See the [wiki](https://github.com/irishchessunion/icu_ratings_app/wiki) and [legacy_wiki](https://github.com/sanichi/icu_ratings_app/wiki) for server setup/maintenance information beyond initial dev setup. Bundler is **2.3.25**; `.tool-versions` specifies Ruby **2.7.6**, while Docker uses **2.7.7** and MySQL **8.0.42**.
+Source for the Irish Chess Union's ratings web site (ratings.icu.ie) — a Rails **7.1.6** app. See the [wiki](https://github.com/irishchessunion/icu_ratings_app/wiki) and [legacy_wiki](https://github.com/sanichi/icu_ratings_app/wiki) for server setup/maintenance information beyond initial dev setup. Bundler is **2.4.19**; `.tool-versions` specifies Ruby **3.2.11**, while Docker uses **3.2** (`ruby:3.2-bookworm`) and MySQL **8.0.42**.
 
 Views are written in **HAML** (`.html.haml`), not ERB — use HAML syntax/whitespace-significant indentation when editing or adding views. Tests are written in **RSpec** (models, routing, helpers, presenters, mailers, and Capybara/Selenium feature specs).
 
