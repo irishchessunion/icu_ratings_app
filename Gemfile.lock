@@ -304,7 +304,7 @@ GEM
       erb
       psych (>= 4.0.0)
       tsort
-    redcarpet (3.5.1)
+    redcarpet (3.6.1)
     regexp_parser (2.6.1)
     reline (0.7.0)
       io-console (~> 0.5)
